@@ -1,0 +1,5 @@
+{
+  "name": "CodePath — Interactive Python Learning Platform",
+  "description": "Modern browser-based Python learning platform featuring a structured 22-topic roadmap, tutorials, notes, live Pyodide playground, step-by-step code visualizer, MCQs, quizzes, timed coding tests, and coding challenges.",
+  "requestFramePermissions": []
+}
