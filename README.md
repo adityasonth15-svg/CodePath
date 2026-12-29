@@ -2,29 +2,32 @@
 
 **Learn Python from Beginner to Pro — 100% in your browser.**
 
-CodePath is a modern, login-free, static React + Vite Python learning platform deployable directly to **Cloudflare Pages**. Every active feature runs directly in your browser using **Pyodide WebAssembly** for Python execution and **browser `localStorage`** for saving learning progress.
+CodePath is a modern, login-free, static React + Vite Python learning platform hosted on **Hostinger**. Every active feature runs directly in your browser using **Pyodide WebAssembly** for Python execution and **browser `localStorage`** for saving learning progress.
 
+- **Live Website:** [https://codepath.in](https://codepath.in)
+- **Hosting:** Hostinger
 - **GitHub Repository:** [https://github.com/adityasonth15-svg/CodePath.git](https://github.com/adityasonth15-svg/CodePath.git)
 - **Backend / Database:** None required
 - **API Keys:** None required
 
 ---
 
-## Cloudflare Pages Configuration Summary
+## Deployment Summary
 
 | Setting | Value |
 | :--- | :--- |
+| **Live Domain** | `https://codepath.in` |
+| **Hosting** | Hostinger |
 | **Framework** | React (Vite) |
 | **Build command** | `npm run build` |
 | **Output directory** | `dist` |
-| **Hosting** | Cloudflare Pages |
 | **Backend** | None |
 | **Database** | None |
-| **Environment variables** | None required (`NODE_VERSION=20` optional) |
+| **Environment variables** | None required |
 
 ---
 
-## Included Features
+## Features
 
 - **22-Topic Python Roadmap & Studio**: Structured Beginner (10), Intermediate (6), and Advanced (6) lessons with tutorials, notes, pitfalls, exercises, and an embedded Python editor.
 - **Online Python Playground**: Run real Python 3 code directly in the browser via Pyodide WebAssembly with starter templates and local snippet saving.
@@ -36,32 +39,36 @@ CodePath is a modern, login-free, static React + Vite Python learning platform d
 - **Interview Prep & Flashcards**: 24 placement-ready Python questions with active-recall flashcards.
 - **Career Roadmaps**: Six post-Python specialization tracks.
 - **Local Progress Tracking**: Saves completed lessons, quiz scores, game results, test results, XP, streaks, badges, snippets, and theme preferences in browser `localStorage`, with JSON export/import and **Reset Progress**.
-- **AI Python Tutor (Coming Soon)**: Reserved as a future feature on the `/tutor` route. Not implemented yet—no Gemini API calls, no API keys, no backend, and no fake AI responses.
+- **AI Python Tutor (Coming Soon)**: Reserved as a future feature on the `/tutor` route. Not implemented yet—no API calls, no API keys, no backend, and no fake AI responses.
 
 > **Progress Storage Note:** All progress is saved locally in your current browser using `localStorage` and is **not synchronized across devices**.
 
 ---
 
-## 1. How to Extract the ZIP
+## Tech Stack
 
-1. Locate **`CodePath_Cloudflare_Deployment.zip`**.
-2. Extract it to a folder on your computer:
-   - **Windows:** Right-click the ZIP → **Extract All…** → choose a destination folder → **Extract**.
-   - **macOS:** Double-click `CodePath_Cloudflare_Deployment.zip`.
-   - **Linux / Terminal:**
-     ```bash
-     unzip CodePath_Cloudflare_Deployment.zip
-     cd CodePath_Cloudflare_Deployment
-     ```
-3. Open a terminal inside the extracted **`CodePath_Cloudflare_Deployment`** folder (the folder containing `package.json`).
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS 4, Lucide Icons, Motion |
+| **Python Runtime** | Pyodide (WebAssembly Python interpreter & `sys.settrace` running in-browser) |
+| **Persistence** | Browser `localStorage` |
+| **Hosting** | Hostinger (`https://codepath.in`) |
 
 ---
 
-## 2. How to Install Node.js Dependencies
+## Local Development
 
-Make sure **Node.js 20 or newer** is installed (`node -v` and `npm -v` to verify). If not, download the LTS version from [https://nodejs.org](https://nodejs.org).
+### Prerequisites
+- **Node.js 20+** and **npm**
 
-Install the project dependencies:
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/adityasonth15-svg/CodePath.git
+cd CodePath
+```
+
+### 2. Install Dependencies
 
 ```bash
 npm install
@@ -69,37 +76,22 @@ npm install
 
 *(If you use Bun instead of npm, `bun install` works with the included `bun.lock` file.)*
 
----
-
-## 3. How to Run the Website Locally
-
-Start the Vite development server:
+### 3. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-Open the URL printed in your terminal (default: **`http://localhost:3000`**).  
-Press **`Ctrl + C`** in the terminal to stop the server.
+Open **`http://localhost:3000`** in your browser. Press **`Ctrl + C`** to stop the server.
 
----
-
-## 4. How to Build the Production Version
-
-Run TypeScript type checking (optional but recommended) and create the static production build:
+### 4. Type Check & Build for Production
 
 ```bash
 npm run lint
 npm run build
 ```
 
-Vite outputs the ready-to-deploy static website inside the **`dist/`** folder, including:
-- `dist/index.html`
-- `dist/_redirects` (enables SPA routing on page refresh)
-- `dist/_headers` (basic security headers)
-- `dist/assets/` (compiled JS, CSS, images, and logo)
-
-You can preview the production build locally before deploying:
+Vite generates the static production build inside the **`dist/`** folder. To preview the production build locally:
 
 ```bash
 npm run preview
@@ -107,62 +99,37 @@ npm run preview
 
 ---
 
-## 5. How to Deploy Using Cloudflare Pages
+## Deploying Updates on Hostinger
 
-### Option A: Deploy via GitHub (Recommended)
-
-1. Push the extracted project files to your GitHub repository:
+1. Build the latest production files locally:
    ```bash
-   git init
-   git add .
-   git commit -m "Deploy CodePath static frontend"
-   git branch -M main
-   git remote add origin https://github.com/adityasonth15-svg/CodePath.git
-   git push -u origin main
+   npm install
+   npm run build
    ```
-   *(If the repository already has commits, clone it first, copy the extracted files into it, then commit and push.)*
-2. Sign in to the **[Cloudflare Dashboard](https://dash.cloudflare.com/)**.
-3. Go to **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-4. Select **`adityasonth15-svg/CodePath`**.
-5. Enter these exact build settings:
-   - **Framework preset:** `Vite` (or `None`)
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Environment variables (optional):** `NODE_VERSION` = `20`
-6. Click **Save and Deploy**.
+2. Log in to **Hostinger hPanel** → open **Websites** → **Manage** for **`codepath.in`**.
+3. Open **File Manager** and navigate to **`public_html/`**.
+4. Upload the **contents of the `dist/` folder** (`index.html`, `assets/`, etc.) into `public_html/`.
+5. For direct refreshes on client-side routes (such as `https://codepath.in/roadmap` or `https://codepath.in/playground`), add this `.htaccess` file inside `public_html/`:
+   ```apache
+   <IfModule mod_rewrite.c>
+     RewriteEngine On
+     RewriteBase /
+     RewriteRule ^index\.html$ - [L]
+     RewriteCond %{REQUEST_FILENAME} !-f
+     RewriteCond %{REQUEST_FILENAME} !-d
+     RewriteRule . /index.html [L]
+   </IfModule>
+   ```
 
-### Option B: Direct Upload (Without GitHub)
-
-1. Run `npm install && npm run build` locally to generate the `dist/` folder.
-2. In Cloudflare Dashboard, go to **Workers & Pages** → **Create** → **Pages** → **Upload assets**.
-3. Name your project (e.g., `codepath`).
-4. Upload the **contents of the `dist/` folder** (including `_redirects` and `_headers`).
-5. Click **Deploy site**.
-
-> **Page Refresh / Client-Side Routing:** `public/_redirects` contains `/* /index.html 200`, which Vite copies to `dist/_redirects`. Cloudflare Pages uses this automatically so refreshing routes like `/roadmap`, `/playground`, `/tests`, or `/practice` works without 404 errors.
-
----
-
-## 6. How to Connect Your Custom Domain (`codepath.in`)
-
-1. Open your deployed project inside **Cloudflare Dashboard → Workers & Pages → your CodePath project**.
-2. Click the **Custom domains** tab → **Set up a custom domain**.
-3. Enter **`codepath.in`** and click **Continue**.
-4. **If `codepath.in` DNS is already managed by Cloudflare:**
-   - Click **Activate domain**. Cloudflare automatically creates the required DNS records and provisions the free SSL certificate.
-5. **If `codepath.in` DNS is managed at another registrar (GoDaddy, Namecheap, Hostinger, etc.):**
-   - Either add the **CNAME** record shown by Cloudflare pointing to your `<project>.pages.dev` URL, **or** switch your domain's nameservers to Cloudflare for full automatic DNS + SSL management.
-6. *(Optional)* Repeat **Set up a custom domain** for **`www.codepath.in`**, and optionally add a Cloudflare Redirect Rule forwarding `www.codepath.in` → `https://codepath.in`.
-7. Wait for the status to show **Active** (usually a few minutes; DNS propagation can take longer in some regions). HTTPS is enabled automatically.
+*(A `vercel.json` config is also included in the repository if you ever deploy on Vercel.)*
 
 ---
 
 ## Project Structure
 
 ```text
-CodePath_Cloudflare_Deployment/
+CodePath/
 ├── public/
-│   ├── _redirects               # Cloudflare Pages SPA fallback (/* /index.html 200)
 │   ├── _headers                 # Basic static security headers
 │   └── assets/                  # Static branding & college logo assets
 ├── src/
@@ -182,8 +149,9 @@ CodePath_Cloudflare_Deployment/
 ├── index.html                   # HTML entry point & meta tags
 ├── metadata.json                # Project metadata
 ├── package.json                 # Dependencies and scripts
-├── README.md                    # Setup & Cloudflare Pages deployment guide
+├── README.md                    # Setup & Hostinger deployment guide
 ├── tsconfig.json                # TypeScript config
+├── vercel.json                  # Optional Vercel SPA config
 └── vite.config.ts               # Vite production build config
 ```
 
@@ -202,3 +170,4 @@ CodePath_Cloudflare_Deployment/
   - Amit (`3GN24CS016`)
   - Aditya Patil (`3GN24CS008`)
 - **Project Guide:** Prof. Aishwarya
+- **Live Website:** [https://codepath.in](https://codepath.in)
