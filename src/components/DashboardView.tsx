@@ -213,9 +213,6 @@ export function DashboardView({
             <p className="font-display text-base sm:text-lg font-extrabold text-[var(--surface-light-ink)] tracking-tight mt-1">
               {PROJECT_INFO.guideName}
             </p>
-            <p className="text-xs text-[var(--surface-light-muted)] mt-1.5">
-              {PROJECT_INFO.projectType} · {PROJECT_INFO.university}
-            </p>
           </div>
         </div>
       </section>
