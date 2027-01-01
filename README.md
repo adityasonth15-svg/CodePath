@@ -19,8 +19,6 @@ CodePath is a modern, login-free, static React + Vite Python learning platform h
 | **Framework** | React (Vite) |
 | **Build command** | `npm run build` |
 | **Output directory** | `dist` |
-| **Backend** | None |
-| **Database** | None |
 | **Environment variables** | None required |
 
 ---
