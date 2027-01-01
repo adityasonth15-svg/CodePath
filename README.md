@@ -7,8 +7,6 @@ CodePath is a modern, login-free, static React + Vite Python learning platform h
 - **Live Website:** [https://codepath.in](https://codepath.in)
 - **Hosting:** Hostinger
 - **GitHub Repository:** [https://github.com/adityasonth15-svg/CodePath.git](https://github.com/adityasonth15-svg/CodePath.git)
-- **Backend / Database:** None required
-- **API Keys:** None required
 
 ---
 
